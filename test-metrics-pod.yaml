@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: metrics-test
+  namespace: monitoring
+spec:
+  serviceAccountName: prometheus-sa
+  containers:
+  - name: test
+    image: curlimages/curl
+    command: ["/bin/sh", "-c"]
+    args:
+    - "echo 'Testing /metrics access...';
+       curl -k -s -o /dev/null -w '%{http_code}' https://kubernetes.default.svc.cluster.local/metrics;
+       echo '';
+       sleep 3600"

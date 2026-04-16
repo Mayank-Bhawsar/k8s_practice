@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: practice
+data:
+  APP_ENV: "development"
+  LOG_LEVEL: "debug"
+  DATABASE_HOST: "mysql.staging.svc.cluster.local"
+  FEATURE_FLAG: "true"
+  config.json: |
+    {
+      "max_connections": 100,
+      "timeout": 30,
+      "cache_enabled": true
+    }
+

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-secure
+  namespace: practice
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-secure
+  template:
+    metadata:
+      labels:
+        app: nginx-secure
+    spec:
+      serviceAccountName: app-sa
+      containers:
+      - name: nginx
+        image: nginx:1.27-apline
+        ports:
+        - containerPort: 80

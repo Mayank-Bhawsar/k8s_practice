@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: Service
+metadata: 
+  name: backend-svc
+  namespace: practice
+spec:
+  type: ClusterIP
+  selector: 
+    app: backend
+  ports:
+  - port: 5678
+    targetPort: 5678
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: practice
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: hashicorp/http-echo:1.0
+        args:
+        - "text=Hello from Backend! I am running on pod: $(hostname)"
+        ports:
+        - containerPort: 5678
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
